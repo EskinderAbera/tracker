@@ -1,0 +1,125 @@
+@import 'tailwindcss';
+
+@custom-variant dark (&:where([data-theme='dark'], [data-theme='dark'] *));
+
+/* Design tokens. Components use the Tailwind names (bg-surface, text-muted, ...). */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-line: var(--line);
+  --color-fg: var(--fg);
+  --color-muted: var(--muted);
+  --color-faint: var(--faint);
+  --color-accent: var(--accent);
+  --color-accent-fg: var(--accent-fg);
+  --color-accent-soft: var(--accent-soft);
+  --color-warn: var(--warn);
+  --color-warn-soft: var(--warn-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-info: var(--info);
+  --color-info-soft: var(--info-soft);
+  --font-sans: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+}
+
+:root,
+[data-theme='dark'] {
+  color-scheme: dark;
+  --bg: #0a0b0d;
+  --surface: #131518;
+  --surface-2: #1b1e23;
+  --line: #262a31;
+  --fg: #f2f4f7;
+  --muted: #9aa3af;
+  --faint: #5d6570;
+  --accent: #3be38b;
+  --accent-fg: #04140b;
+  --accent-soft: rgb(59 227 139 / 0.12);
+  --warn: #f5b84b;
+  --warn-soft: rgb(245 184 75 / 0.12);
+  --danger: #ff6b6b;
+  --danger-soft: rgb(255 107 107 / 0.12);
+  --info: #6cb6ff;
+  --info-soft: rgb(108 182 255 / 0.12);
+  --chart-grid: #22262c;
+  --chart-secondary: #6b7480;
+}
+
+[data-theme='light'] {
+  color-scheme: light;
+  --bg: #f5f6f8;
+  --surface: #ffffff;
+  --surface-2: #f0f2f5;
+  --line: #e2e5ea;
+  --fg: #0f1216;
+  --muted: #5b6470;
+  --faint: #98a0ab;
+  --accent: #0f9d58;
+  --accent-fg: #ffffff;
+  --accent-soft: rgb(15 157 88 / 0.1);
+  --warn: #b7791f;
+  --warn-soft: rgb(183 121 31 / 0.1);
+  --danger: #d93838;
+  --danger-soft: rgb(217 56 56 / 0.08);
+  --info: #1f6fd1;
+  --info-soft: rgb(31 111 209 / 0.08);
+  --chart-grid: #e8ebef;
+  --chart-secondary: #a3abb6;
+}
+
+html,
+body {
+  background: var(--bg);
+  color: var(--fg);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  min-height: 100dvh;
+}
+
+/* Number inputs: hide spinners, keep large tap targets */
+input[type='number']::-webkit-outer-spin-button,
+input[type='number']::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type='number'] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.tabular {
+  font-variant-numeric: tabular-nums;
+}
+
+.scrollbar-none::-webkit-scrollbar {
+  display: none;
+}
+.scrollbar-none {
+  scrollbar-width: none;
+}
+
+@keyframes toast-in {
+  from { opacity: 0; transform: translateY(8px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.animate-toast { animation: toast-in 180ms ease-out; }
+
+@keyframes fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+.animate-fade { animation: fade-in 150ms ease-out; }
+
+@keyframes sheet-in {
+  from { opacity: 0; transform: translateY(16px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-sheet { animation: sheet-in 200ms ease-out; }
+
+/* Recharts focus outline */
+.recharts-wrapper *:focus { outline: none; }
